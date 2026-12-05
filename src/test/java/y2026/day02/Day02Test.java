@@ -2,7 +2,6 @@ package y2026.day02;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class Day02Test {
@@ -16,9 +15,11 @@ class Day02Test {
         assertEquals(35L, day.part1("vvvvvv"));
     }
 
-    @Disabled("Part 2 is not available yet.")
     @Test
-    void part2_example() {
-        assertEquals(0L, day.part2(""));
+    void part2_examples() {
+        assertEquals(32L, day.part2("rybryb"));
+        assertEquals(33L, day.part2("vrvbvg"));
+        assertEquals(55L, day.part2("groovyyoyo"));
+        assertEquals(103L, day.part2("roygbvroygbvroygbv"));
     }
 }

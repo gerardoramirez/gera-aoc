@@ -21,4 +21,35 @@ public class Day02 extends Day {
         }
         return distance;
     }
+
+    @Override
+    public Object part2(String input) {
+        String program = input.trim();
+        int[] left = new int[COLORS.length()];
+        for (int i = 0; i < program.length(); i++) {
+            int color = COLORS.indexOf(program.charAt(i));
+            left[color] = left[color] + 1;
+        }
+
+        int slot = 0;
+        long distance = 0;
+        int remaining = program.length();
+        while (remaining > 0) {
+            for (int behind = 0; behind < COLORS.length(); behind++) {
+                int color = slot - behind;
+                if (color < 0) {
+                    color = color + COLORS.length();
+                }
+                if (left[color] > 0) {
+                    int step = COLORS.length() - behind;
+                    left[color] = left[color] - 1;
+                    distance = distance + step;
+                    slot = color;
+                    remaining = remaining - 1;
+                    break;
+                }
+            }
+        }
+        return distance;
+    }
 }
