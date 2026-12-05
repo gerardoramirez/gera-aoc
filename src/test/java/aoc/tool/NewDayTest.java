@@ -22,6 +22,7 @@ class NewDayTest {
         assertTrue(text.contains("    @Override\n"));
         assertTrue(text.contains("        throw notImplemented(1);\n"));
         assertTrue(text.contains("https://adventofcode.com/2026/day/4"));
+        assertTrue(text.contains("CharMap.parse(input)"));
 
         Path test = root.resolve("src/test/java/y2026/day04/Day04Test.java");
         String testText = Files.readString(test);

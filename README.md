@@ -52,6 +52,6 @@ A new year is the same shape. `./gradlew newDay -Pyear=2025 -Pday=1` creates `sr
 
 ## Where the code goes
 
-`Day` holds the parsing helpers: `lines`, `rawLines`, `blocks`, `tokens`, `numbers`, and `grid`. A solution returns a `long`, a `BigInteger`, or a `String`. Tests compare with `equals`, so `assertEquals(11L, day.part1(input))` matches a returned `long`.
+`Day` holds the parsing helpers: `lines`, `rawLines`, `blocks`, `tokens`, `numbers`, and `grid`. `aoc.util` holds the types you walk with: `Pos`, `Dir`, and `CharMap`. `CharMap.parse(input)` is the grid with bounds, `find`, and neighbors. `Day.grid` is still the raw `char[][]` when you want the array. A solution returns a `long`, a `BigInteger`, or a `String`. Tests compare with `equals`, so `assertEquals(11L, day.part1(input))` matches a returned `long`.
 
 Running `./solve` with no arguments prints the full usage. `./gradlew run --args="1 example"` is the same command without the wrapper script.

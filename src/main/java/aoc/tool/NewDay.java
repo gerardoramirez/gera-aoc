@@ -103,6 +103,7 @@ public final class NewDay {
                         // tokens(input)     comma or whitespace separated
                         // numbers(input)    every integer in the text
                         // grid(input)       char[row][col]
+                        // CharMap.parse(input)  walkable map in aoc.util
                         throw notImplemented(1);
                     }
                 }
