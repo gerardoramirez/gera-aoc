@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -64,5 +66,27 @@ class CharMapTest {
         map.set(new Pos(1, 1), 'Q');
         assertEquals('D', copy.get(new Pos(1, 1)));
         assertEquals("AB\nCQ", map.toString());
+    }
+
+    @Test
+    void printFindStopsAtTheLimit() {
+        CharMap map = CharMap.parse("..S\nS.S");
+        assertEquals("0,2" + System.lineSeparator() + "1,0" + System.lineSeparator(), capture(() -> map.printFind('S', 2)));
+        assertEquals("", capture(() -> map.printFind('S', 0)));
+        assertEquals(
+                "0,2" + System.lineSeparator() + "1,0" + System.lineSeparator() + "1,2" + System.lineSeparator(),
+                capture(() -> map.printFind('S', 10)));
+    }
+
+    private static String capture(Runnable action) {
+        PrintStream saved = System.out;
+        var buffer = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(buffer));
+        try {
+            action.run();
+            return buffer.toString();
+        } finally {
+            System.setOut(saved);
+        }
     }
 }

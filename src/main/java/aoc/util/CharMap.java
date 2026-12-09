@@ -71,6 +71,22 @@ public final class CharMap {
         return found;
     }
 
+    /**
+     * Prints up to {@code limit} locations of {@code target}, in {@link #find} order, one {@code
+     * row,col} per line. Zero or less prints nothing. A limit past the last match prints every
+     * one.
+     */
+    public void printFind(char target, int limit) {
+        int printed = 0;
+        for (Pos pos : find(target)) {
+            if (printed >= limit) {
+                break;
+            }
+            System.out.println(pos.row() + "," + pos.col());
+            printed++;
+        }
+    }
+
     /** In-bounds orthogonal neighbors, in {@link Dir#CARDINAL} order. */
     public List<Pos> neighbors4(Pos pos) {
         return neighbors(pos, Dir.CARDINAL);
